@@ -1,0 +1,19 @@
+{
+  "name": "brainlens",
+  "version": "1.0.0",
+  "description": "Local MRI classification and model interpretation lab",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node server.js",
+    "evaluate": "node evaluate.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "onnxruntime-node": "^1.31.1",
+    "sharp": "^0.35.6"
+  }
+}
