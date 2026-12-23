@@ -44,7 +44,7 @@ Install Node.js 26 and run the following from the cloned project in PowerShell.
     npm.cmd test
     npm.cmd start
 
-Open http://127.0.0.1:3210 and stop with Ctrl+C. Subsequent launches can use Start.cmd. Setup installs locked dependencies and downloads the ONNX model and eight gallery samples from the sources below with SHA-256 verification. The web app runs locally and requires the Node server.
+Open http://127.0.0.1:3210 and stop with Ctrl+C. Subsequent launches can use Start.cmd. Setup installs locked dependencies and downloads the ONNX model and eight gallery samples with SHA-256 verification. The web app runs locally and requires the Node server.
 
 ## Demo walkthrough
 
@@ -70,12 +70,3 @@ For an independent evaluation, place labeled held-out images in data/test/{gliom
     node evaluate.js data/test > evaluation.json
 
 Rows represent true classes and columns represent predictions. Reports include accuracy, macro F1, precision, recall and support. Undefined precision counts as zero. The evaluator rejects exact byte duplicates. Check patient separation, near duplicates and overlap with the model's training data separately. The notebook evaluates separate checkpoints. Its results do not benchmark the deployed ONNX model.
-
-## Provenance and scope
-
-- [Original project and sample source](https://github.com/shsarv/Machine-Learning-Projects/tree/main/BRAIN%20TUMOR%20DETECTION%20%5BEND%202%20END%5D). Its linked checkpoint was unavailable. This implementation changes the runtime, preprocessing and label order to match the replacement model.
-- [david-b59/brain-tumor-classifier](https://huggingface.co/david-b59/brain-tumor-classifier/tree/7047d907eaefc9b8e8a9d993c49c84e34f2ad489), marked MIT by the author. The dashboard's confusion matrix and accuracy come from the publisher's config.json. The deployed ResNet-50 was trained by the publisher. Neither model is clinically validated.
-
-Use only de-identified demonstration images. This closed-set model assigns a label even to unrelated inputs. Scores are uncalibrated for local use. Neither overlay establishes tumor location. No DICOM, volumetric analysis or clinical decision support. Keep the server local.
-
-
